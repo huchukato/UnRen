@@ -6,7 +6,7 @@
 
 **UnRen for Mac and Linux** - Tool for extracting RPA archives and decompiling Ren'Py RPYC files.
 
-<img width="848" height="818" alt="UnRen v0.9.2" src="https://github.com/user-attachments/assets/23bfe634-9b57-4c88-9b9e-3ddf2493b1e0" />
+<img width="848" alt="UnRen v0.9.2" src="img/unren.png" />
 
 
 ## What's New in v0.9.2
