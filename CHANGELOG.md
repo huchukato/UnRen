@@ -1,5 +1,9 @@
 # Changelog
 
+### v0.9.2
+- Removed Ren'Py SDK path configuration: the bundled unrpyc v2.x decompiler is self-contained (fake renpy package) and no longer needs the SDK
+- Removed the interactive SDK path prompt and the misleading "requires Ren'Py SDK" warning
+
 ### v0.9.1
 - Added option to copy URM (Universal Ren'Py Mod) to game folder
 - Added URM credits and documentation

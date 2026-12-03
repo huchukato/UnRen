@@ -68,9 +68,6 @@
 # Configuration
     quicksavekey="K_F5"
     quickloadkey="K_F9"
-    # Opzionale: percorso dell'SDK Ren'Py per il decompilatore
-    # Se non impostato, il decompiler userà i moduli Ren'Py dal sistema se disponibili
-    renpy_sdk_path=""
 # End of Configuration
 
 # ------------------------------------------------------------------------------------------
@@ -79,7 +76,7 @@
 
 ARG1=$1
 num_args=$#
-version="0.9.1"
+version="0.9.2"
 
 # Rileva il sistema operativo per il comando di apertura
 if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -92,10 +89,6 @@ else
     OPEN_CMD="open"
 fi
 
-# Aggiungi Ren'Py SDK al PYTHONPATH se configurato
-if [ -n "$renpy_sdk_path" ]; then
-    export PYTHONPATH="$renpy_sdk_path:$PYTHONPATH"
-fi
 rpatool_raw=`dirname "$0"`"/UnRen Tools/rpatool"
 rpatool=`python3 -c "import os; print(os.path.realpath('$rpatool_raw'))"`
 unrpyc_raw=`dirname "$0"`"/UnRen Tools/unrpyc.py"
@@ -271,20 +264,6 @@ function extract
 function decompile
 {
     echo "Decompiling rpyc files"
-    if [ -z "$renpy_sdk_path" ]; then
-        echo "Ren'Py SDK path not configured in the Configuration section."
-        echo "Please enter the path to your Ren'Py SDK (or press Enter to skip):"
-        read user_sdk_path
-        if [ -n "$user_sdk_path" ]; then
-            export PYTHONPATH="$user_sdk_path:$PYTHONPATH"
-            echo "Using Ren'Py SDK from: $user_sdk_path"
-        else
-            echo "WARNING: Decompiler requires Ren'Py SDK to be installed and in your PATH"
-            echo "If you get import errors, set renpy_sdk_path in the Configuration section"
-        fi
-    else
-        echo "Using Ren'Py SDK from: $renpy_sdk_path"
-    fi
     pushd "$game" > /dev/null
     $python "$unrpyc" "."
     popd > /dev/null
@@ -293,20 +272,6 @@ function decompile
 function decompileoverwrite
 {
     echo "Decompiling rpyc files, overwriting existing rpy files"
-    if [ -z "$renpy_sdk_path" ]; then
-        echo "Ren'Py SDK path not configured in the Configuration section."
-        echo "Please enter the path to your Ren'Py SDK (or press Enter to skip):"
-        read user_sdk_path
-        if [ -n "$user_sdk_path" ]; then
-            export PYTHONPATH="$user_sdk_path:$PYTHONPATH"
-            echo "Using Ren'Py SDK from: $user_sdk_path"
-        else
-            echo "WARNING: Decompiler requires Ren'Py SDK to be installed and in your PATH"
-            echo "If you get import errors, set renpy_sdk_path in the Configuration section"
-        fi
-    else
-        echo "Using Ren'Py SDK from: $renpy_sdk_path"
-    fi
     pushd "$game" > /dev/null
     $python "$unrpyc" "." "-c"
     popd > /dev/null
