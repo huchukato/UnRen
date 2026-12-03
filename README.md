@@ -4,6 +4,8 @@
 ![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-lightgrey)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/S6S21U9QDE)
+
 **UnRen for Mac and Linux** - Tool for extracting RPA archives and decompiling Ren'Py RPYC files.
 
 <img width="848" alt="UnRen v0.9.2" src="img/unren.png" />
