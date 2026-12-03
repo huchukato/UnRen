@@ -1,6 +1,6 @@
 #! /bin/bash
 
-# UnRen for Mac v 0.9.0 by huchukato - https://f95zone.to/members/huchukato.11155677/
+# UnRen for Mac v 0.9.2 by huchukato - https://f95zone.to/members/huchukato.11155677/
 # Based on UnRen for Mac v 0.8.2 by goobdoob - https://f95zone.to/members/goobdoob.334840/
 # Original version by jimmy5 - https://f95zone.to/members/jimmy5.179689/
 # https://f95zone.com/threads/unren-for-macos.16887/
@@ -13,6 +13,16 @@
 # unrpyc v2.x - https://github.com/CensoredUsername/unrpyc (Python 3 version)
 
 # Change Log:
+#
+# v0.9.2:
+# Removed Ren'Py SDK path configuration: the bundled unrpyc v2.x decompiler is now
+#   self-contained and no longer needs the SDK (no interactive prompt anymore).
+# Updated the decompiler for the Ren'Py 8.5+ test framework: supports testsuite
+#   decompilation of games built on Ren'Py SDK up to 8.6.2.
+#
+# v0.9.1:
+# Added option 77 to copy URM (Universal Ren'Py Mod) to the game folder.
+# Automatic OS detection: uses xdg-open on Linux and open on macOS.
 #
 # v0.9.0:
 # Major upgrade: Updated to use Python 3 instead of Python 2

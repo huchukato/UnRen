@@ -1,4 +1,4 @@
-# 🎮 UnRen v0.9.1 - Python 3 Version
+# 🎮 UnRen v0.9.2 - Python 3 Version
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-lightgrey)
@@ -6,8 +6,15 @@
 
 **UnRen for Mac and Linux** - Tool for extracting RPA archives and decompiling Ren'Py RPYC files.
 
-<img width="848" height="818" alt="UnRen v0.9.1" src="https://github.com/user-attachments/assets/23bfe634-9b57-4c88-9b9e-3ddf2493b1e0" />
+<img width="848" height="818" alt="UnRen v0.9.2" src="https://github.com/user-attachments/assets/23bfe634-9b57-4c88-9b9e-3ddf2493b1e0" />
 
+
+## What's New in v0.9.2
+
+**Ren'Py SDK no longer needed**
+
+- **Self-contained decompiler**: the bundled unrpyc v2.x no longer needs the Ren'Py SDK — removed the SDK path configuration and the interactive prompt
+- **Ren'Py 8.5/8.6 support**: updated testcases decompiler — works with games built on the latest Ren'Py SDK up to 8.6.2
 
 ## What's New in v0.9.1
 
@@ -65,40 +72,7 @@ This version represents a significant upgrade from Python 2 to Python 3:
 
 ## Configuration
 
-### Ren'Py SDK Configuration (Optional but Recommended for Decompiler)
-
-The decompiler requires the Ren'Py SDK to work properly. You can configure it in three ways:
-
-#### Method 1: File Configuration
-
-Edit the Configuration section in `UnRen.command` (line 72):
-
-```bash
-# Optional: Ren'Py SDK path for decompiler
-# If not set, decompiler will ask for path interactively
-renpy_sdk_path="/path/to/renpy-sdk"
-```
-
-#### Method 2: Interactive Input
-
-If you don't configure the path in the file, when you select the decompiler you'll be asked to enter it:
-
-```
-Ren'Py SDK path not configured in the Configuration section.
-Please enter the path to your Ren'Py SDK (or press Enter to skip):
-```
-
-Enter the full path to your Ren'Py SDK (e.g., `/path/to/renpy-sdk`).
-
-#### Method 3: System PATH
-
-You can add the Ren'Py SDK to your system PATH:
-
-```bash
-export PATH="/path/to/renpy-sdk:$PATH"
-```
-
-### Other Configuration Parameters
+Optional parameters — edit the Configuration section in `UnRen.command`:
 
 ```bash
 quicksavekey="K_F5"    # Quick save key
@@ -147,9 +121,8 @@ Extracts Ren'Py archives (.rpa) in the game folder with verbose output:
 ### RPYC Decompilation
 
 Decompiles compiled Ren'Py files (.rpyc) into readable scripts (.rpy):
-- Requires configured Ren'Py SDK
-- Supports Ren'Py 8.x down to 6.18.0
-- Asks for SDK path if not configured
+- **Self-contained** — no Ren'Py SDK required (v0.9.2+)
+- Supports Ren'Py 8.x (up to SDK 8.6.2) down to 6.18.0
 - Option to overwrite existing files
 
 ### Developer Console
@@ -168,9 +141,8 @@ Enables quick save (F5) and quick load (F9) with configured keys.
 
 ### Decompiler
 
-- The decompiler requires the Ren'Py SDK to work properly
-- Without the SDK, you may get import errors
-- unrpyc v2.x supports Ren'Py 8.x down to 6.18.0
+- The decompiler is self-contained — no Ren'Py SDK required
+- unrpyc v2.x supports Ren'Py 8.x (up to SDK 8.6.2) down to 6.18.0
 - For older games (pre-6.18.0), you may need to use the `--no-init-offset` option
 - For Ren'Py 7 or earlier games, use the legacy version (Python 2) of unrpyc
 
@@ -182,7 +154,7 @@ Enables quick save (F5) and quick load (F9) with configured keys.
 
 ### RPA Extraction
 
-- RPA extraction works without Ren'Py SDK
+- RPA extraction works out of the box
 - Extracted files are saved in the game folder
 - Necessary subdirectories are created
 
@@ -202,10 +174,7 @@ This error should not occur in v0.9.0. Make sure you have all files in the `UnRe
 
 ### Import error during decompilation
 
-Make sure to:
-1. Have the Ren'Py SDK installed
-2. Configure the SDK path correctly
-3. Use the correct unrpyc version for your game version
+Make sure to use the correct unrpyc version for your game version.
 
 ### Error: "cannot find rpatool or unrpyc"
 
@@ -220,10 +189,12 @@ ls "UnRen Tools/"
 UnRen/
 ├── UnRen.command              # Main script
 ├── README.md                  # This file
+├── CHANGELOG.md               # Release history
 └── UnRen Tools/
     ├── unrpyc.py              # Decompiler (v2.x Python 3)
     ├── deobfuscate.py         # Deobfuscation module
     ├── rpatool                # RPA archive tool
+    ├── 0x52_URM.rpa           # Universal Ren'Py Mod
     └── decompiler/            # Decompiler modules
         ├── __init__.py
         ├── util.py
@@ -231,6 +202,8 @@ UnRen/
         ├── sl2decompiler.py
         ├── screendecompiler.py
         ├── testcasedecompiler.py
+        ├── atldecompiler.py
+        ├── renpycompat.py
         ├── astdump.py
         ├── translate.py
         └── magic.py
