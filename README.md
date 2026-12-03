@@ -215,7 +215,7 @@ UnRen/
 - **Based on**: jimmy5 @ www.f95zone.to
 - **Based on**: UnRen.bat by Sam @ www.f95zone.to
 - **rpatool**: https://codeberg.org/shiz/rpatool
-- **unrpyc**: https://github.com/CensoredUsername/unrpyc
+- **unrpyc**: https://github.com/CensoredUsername/unrpyc — updated by **huchukato** for Ren'Py 8.5/8.6 testsuite decompilation ([fork](https://github.com/huchukato/unrpyc))
 - **URM (Universal Ren'Py Mod)**: https://f95zone.to/threads/universal-renpy-mod-urm-2-6-2-mod-any-renpy-game-yourself.48025/
 
 ## License
