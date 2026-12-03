@@ -24,4 +24,4 @@
 - Switch shell back to bash
 - Various fixes and improvements
 
-(For complete changelog of previous versions, see comments in UnRen.command file)
+(For complete changelog of previous versions, see comments in UnRen.sh file)

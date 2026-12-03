@@ -67,12 +67,12 @@ This version represents a significant upgrade from Python 2 to Python 3:
 
 2. Make the script executable:
    ```bash
-   chmod +x "UnRen.command"
+   chmod +x "UnRen.sh"
    ```
 
 ## Configuration
 
-Optional parameters — edit the Configuration section in `UnRen.command`:
+Optional parameters — edit the Configuration section in `UnRen.sh`:
 
 ```bash
 quicksavekey="K_F5"    # Quick save key
@@ -84,10 +84,10 @@ quickloadkey="K_F9"    # Quick load key
 ### Starting the Script
 
 ```bash
-./UnRen.command
+./UnRen.sh
 ```
 
-Or drag the `UnRen.command` file into the terminal.
+Or drag the `UnRen.sh` file into the terminal.
 
 ### Game Selection
 
@@ -187,7 +187,7 @@ ls "UnRen Tools/"
 
 ```
 UnRen/
-├── UnRen.command              # Main script
+├── UnRen.sh              # Main script
 ├── README.md                  # This file
 ├── CHANGELOG.md               # Release history
 └── UnRen Tools/
