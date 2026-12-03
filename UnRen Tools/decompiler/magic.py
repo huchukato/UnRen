@@ -437,6 +437,12 @@ class FakePackageLoader(object):
     def load_module(self, fullname):
         return FakePackage(fullname)
 
+    def create_module(self, spec):
+        return FakePackage(spec.name)
+
+    def exec_module(self, module):
+        pass
+
 
 # Fake unpickler implementation
 
