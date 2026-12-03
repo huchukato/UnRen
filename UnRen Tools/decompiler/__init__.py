@@ -924,13 +924,36 @@ class Decompiler(DecompilerBase):
 
     @dispatch(renpy.ast.Testcase)
     def print_testcase(self, ast):
-        self.require_init()
         self.indent()
-        self.write(f'testcase {ast.label}:')
-        self.linenumber = testcasedecompiler.pprint(
-            self.out_file, ast.test.block, self.options,
-            self.indent_level + 1, self.linenumber, self.skip_indent_until_write
-        )
+        label = getattr(ast, "name", None) or getattr(ast, "label", None) or getattr(ast, "_name", None)
+        test = ast.test
+        if type(test).__name__ == "TestSuite":
+            self.write(f'testsuite {label}:')
+            self.skip_indent_until_write = False
+            with self.increase_indent():
+                for hook_name in ("setup", "before_testsuite", "before_testcase",
+                                  "after_testcase", "after_testsuite", "teardown"):
+                    hook = getattr(test, hook_name, None)
+                    if hook is None:
+                        continue
+                    self.indent()
+                    self.write(f'{hook.name.replace("_", " ")}:')
+                    self.skip_indent_until_write = False
+                    self.linenumber = testcasedecompiler.pprint(
+                        self.out_file, hook.block, self.options,
+                        self.indent_level + 1, self.linenumber, False
+                    )
+                if getattr(test, "block", None):
+                    self.linenumber = testcasedecompiler.pprint(
+                        self.out_file, test.block, self.options,
+                        self.indent_level, self.linenumber, self.skip_indent_until_write
+                    )
+        else:
+            self.write(f'testcase {label}:')
+            self.linenumber = testcasedecompiler.pprint(
+                self.out_file, test.block, self.options,
+                self.indent_level + 1, self.linenumber, self.skip_indent_until_write
+            )
         self.skip_indent_until_write = False
 
     # Rpy python directives
