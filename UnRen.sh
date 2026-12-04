@@ -123,13 +123,20 @@ function init
     echo "and the Windows version of UnRen.bat by sam @ f95zone.to"
     echo ''
 
-    if command -v $python &>/dev/null; then
-        echo "Python 3 is installed, detected"
-    else
+    if ! command -v $python &>/dev/null; then
         echo "$python is not installed, or not added to your PATH. Please install/reinstall it from python.org"
-        echo "This version requires Python 3"
+        echo "This version requires Python 3.9 or higher"
         exit
     fi
+    python_version=$($python --version 2>&1)
+    python_version=${python_version#Python }
+    IFS='.' read -r py_major py_minor _ <<< "$python_version"
+    if (( py_major < 3 || (py_major == 3 && py_minor < 9) )); then
+        echo "Python 3.9 or higher is required."
+        echo "Detected version: $python_version"
+        exit
+    fi
+    echo "Python 3 is installed, Python $python_version detected"
     if ! [ -e "$rpatool" ] || ! [ -e "$unrpyc" ]; then
         echo "Error - cannot find rpatool or unrpyc in UnRen v$version Tools. Exiting"
         exit
